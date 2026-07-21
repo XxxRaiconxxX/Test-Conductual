@@ -1,38 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cuestionario de Patrones Conductuales</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#163832">
+    <meta name="description" content="Cuestionario breve para explorar patrones conductuales cotidianos.">
+    <title>Trazo · Evaluación conductual</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="stylesheet" href="test.css">
 </head>
 <body>
-    <div class="test-container">
-        <header>
-            <h1>Cuestionario de Evaluación Conductual</h1>
-            <p class="description">
-                Este instrumento evalúa la frecuencia de emisión de conductas observables en su entorno diario. 
-                Por favor, indique su nivel de acuerdo con las siguientes afirmaciones (1 = Totalmente en desacuerdo, 5 = Totalmente de acuerdo).
-            </p>
-        </header>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-        <form id="behavioral-test">
-            <div id="questions-wrapper">
-                <!-- Las preguntas se inyectarán aquí mediante JavaScript -->
+    <header class="site-header">
+        <a class="brand" href="./" aria-label="Trazo, inicio">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <span>Trazo</span>
+        </a>
+        <span class="header-note">Evaluación privada y local</span>
+    </header>
+
+    <main id="main-content" class="app-shell">
+        <section id="intro-section" class="intro-grid" aria-labelledby="page-title">
+            <div class="intro-copy">
+                <p class="eyebrow">Autoconocimiento cotidiano</p>
+                <h1 id="page-title">Observa tus patrones.<br><em>Entiende tu ritmo.</em></h1>
+                <p class="lead">Un recorrido breve por conductas observables relacionadas con la responsabilidad, la interacción social y la estabilidad emocional.</p>
+
+                <button id="btn-start" class="btn btn-primary" type="button">
+                    Comenzar evaluación
+                    <span aria-hidden="true">→</span>
+                </button>
+
+                <ul class="intro-facts" aria-label="Características del cuestionario">
+                    <li><strong>24</strong><span>preguntas</span></li>
+                    <li><strong>5 min</strong><span>aproximadamente</span></li>
+                    <li><strong>100%</strong><span>en tu dispositivo</span></li>
+                </ul>
             </div>
-            
-            <div class="action-buttons">
-                <button type="submit" id="btn-submit" class="btn-submit" disabled>Procesar Resultados</button>
+
+            <aside class="preview-card" aria-label="Dimensiones evaluadas">
+                <div class="preview-topline">
+                    <span>Tu mapa conductual</span>
+                    <span>3 dimensiones</span>
+                </div>
+                <div class="orbit-visual" aria-hidden="true">
+                    <span class="orbit orbit-one"></span>
+                    <span class="orbit orbit-two"></span>
+                    <span class="orbit-center">T</span>
+                    <span class="orbit-dot dot-one"></span>
+                    <span class="orbit-dot dot-two"></span>
+                    <span class="orbit-dot dot-three"></span>
+                </div>
+                <div class="trait-list">
+                    <span><i class="trait-dot dot-responsabilidad"></i>Responsabilidad</span>
+                    <span><i class="trait-dot dot-extraversion"></i>Extraversión</span>
+                    <span><i class="trait-dot dot-estabilidad"></i>Estabilidad emocional</span>
+                </div>
+            </aside>
+        </section>
+
+        <section id="test-section" class="test-section hidden" aria-labelledby="section-title">
+            <div class="test-toolbar">
+                <div>
+                    <p id="section-kicker" class="eyebrow">Dimensión 1 de 3</p>
+                    <h2 id="section-title">Responsabilidad</h2>
+                </div>
+                <div class="progress-copy" aria-live="polite">
+                    <strong id="progress-count">0 / 24</strong>
+                    <span>respondidas</span>
+                </div>
             </div>
-        </form>
+            <div class="progress-track" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+                <span id="progress-bar"></span>
+            </div>
 
-        <div id="results-section" class="hidden">
-            <h2>Informe de Resultados</h2>
-            <div id="results-content"></div>
-            <button id="btn-restart" class="btn-secondary">Realizar nuevamente</button>
-        </div>
-    </div>
+            <form id="behavioral-test" novalidate>
+                <div id="questions-wrapper"></div>
+                <p id="form-error" class="form-error hidden" role="alert">Responde todas las preguntas de esta sección para continuar.</p>
+                <div class="form-actions">
+                    <button id="btn-back" class="btn btn-ghost" type="button">← Anterior</button>
+                    <button id="btn-next" class="btn btn-primary" type="button">Continuar <span aria-hidden="true">→</span></button>
+                    <button id="btn-submit" class="btn btn-primary hidden" type="submit">Ver mis resultados <span aria-hidden="true">→</span></button>
+                </div>
+            </form>
+            <p class="scale-help"><strong>Escala:</strong> 1 significa «totalmente en desacuerdo» y 5 «totalmente de acuerdo».</p>
+        </section>
 
+        <section id="results-section" class="results-section hidden" aria-labelledby="results-title">
+            <div class="results-heading">
+                <p class="eyebrow">Evaluación completada</p>
+                <h2 id="results-title">Tu mapa conductual</h2>
+                <p id="results-summary" class="lead"></p>
+            </div>
+            <div id="results-content" class="results-grid"></div>
+            <div class="result-note">
+                <span aria-hidden="true">i</span>
+                <p><strong>Una fotografía, no una etiqueta.</strong> Este cuestionario es orientativo y no reemplaza una evaluación psicológica profesional.</p>
+            </div>
+            <button id="btn-restart" class="btn btn-secondary" type="button">Realizar nuevamente</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Sin registros, sin cuentas, sin datos enviados.</p>
+    </footer>
     <script src="test.js"></script>
 </body>
 </html>
