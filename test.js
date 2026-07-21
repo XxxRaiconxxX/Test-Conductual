@@ -49,6 +49,7 @@ function interpretation(percentage) {
 if (typeof module !== 'undefined') module.exports = { calculateScores, interpretation };
 
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {
+    const installButton = document.getElementById('btn-install');
     const introSection = document.getElementById('intro-section');
     const testSection = document.getElementById('test-section');
     const resultsSection = document.getElementById('results-section');
@@ -59,6 +60,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     const btnNext = document.getElementById('btn-next');
     const btnSubmit = document.getElementById('btn-submit');
     let currentSection = 0;
+    let installPrompt;
 
     questions.forEach((question, index) => {
         const block = document.createElement('fieldset');
@@ -154,6 +156,25 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
         resultsSection.classList.add('hidden');
         introSection.classList.remove('hidden');
         introSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    window.addEventListener('beforeinstallprompt', event => {
+        event.preventDefault();
+        installPrompt = event;
+        installButton.classList.remove('hidden');
+    });
+
+    installButton.addEventListener('click', async () => {
+        if (!installPrompt) return;
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        installButton.classList.add('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+        installPrompt = null;
+        installButton.classList.add('hidden');
     });
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');

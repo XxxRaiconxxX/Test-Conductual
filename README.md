@@ -14,6 +14,14 @@ Abre `http://localhost:8080`. Para comprobar el cálculo:
 node test.scoring.js
 ```
 
+## Web de escritorio y móvil
+
+La misma URL se adapta automáticamente al dispositivo:
+
+- En escritorio, las preguntas se muestran en dos columnas y la aplicación puede instalarse desde Chrome o Edge.
+- En móvil, las preguntas usan una columna, controles táctiles grandes y navegación fija en la zona segura de la pantalla.
+- Cuando el navegador permite instalar la PWA, aparece el botón **Instalar aplicación** en la cabecera.
+
 ## Obtener una APK sin Android Studio
 
 1. Publica esta carpeta en una URL HTTPS (GitHub Pages sirve para este repositorio).

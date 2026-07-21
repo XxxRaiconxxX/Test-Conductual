@@ -2,15 +2,22 @@
     "name": "Trazo · Evaluación conductual",
     "short_name": "Trazo",
     "description": "Cuestionario privado para explorar patrones conductuales cotidianos.",
+    "id": "./",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
     "background_color": "#f4f5ef",
     "theme_color": "#163832",
     "lang": "es",
+    "categories": ["health", "lifestyle"],
+    "prefer_related_applications": false,
     "icons": [
         { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
         { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
         { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    ],
+    "screenshots": [
+        { "src": "screenshots/desktop.png", "sizes": "1440x1032", "type": "image/png", "form_factor": "wide", "label": "Trazo en escritorio" },
+        { "src": "screenshots/mobile.png", "sizes": "390x1269", "type": "image/png", "form_factor": "narrow", "label": "Trazo en móvil" }
     ]
 }
