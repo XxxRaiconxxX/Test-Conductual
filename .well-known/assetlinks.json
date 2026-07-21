@@ -1,0 +1,8 @@
+[{ 
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.xxxraiconxxx.trazo",
+    "sha256_cert_fingerprints": ["A6:5F:36:97:9A:D5:A1:51:D2:87:F3:2C:05:6E:7E:5E:92:44:9C:C6:59:89:2D:25:77:DC:C4:EC:54:8C:54:9E"]
+  }
+}]
